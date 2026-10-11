@@ -1,100 +1,41 @@
 import { Button } from "@/components/ui/button";
 import { QuoteForm } from "@/components/QuoteForm";
+import { SiteHeader, SiteFooter, PHONE_HREF, PHONE_DISPLAY } from "@/components/SiteLayout";
 import {
   ArrowRight,
   Building2,
   CheckCircle2,
-  ChevronRight,
   HardHat,
   HomeIcon,
   Layers3,
   MapPin,
-  Menu,
   Phone,
   Route,
   ShieldCheck,
   Trees,
-  X,
 } from "lucide-react";
-import { useState } from "react";
 
 const SURFACE_IMAGES = {
-  openSky: "/manus-storage/driveway-open-sky-web_1cd421dc.webp",
-  goldenHour: "/manus-storage/driveway-golden-hour-web_e4906b37.webp",
-  oakTrees: "/manus-storage/driveway-oak-trees-web_fc90e4d6.webp",
+  drivewayA: "/manus-storage/arizona-driveway-a_1dc29b2c.webp",
+  drivewayASmall: "/manus-storage/arizona-driveway-a-small_7fe46021.webp",
+  drivewayB: "/manus-storage/arizona-driveway-b_1f144a36.webp",
+  drivewayBSmall: "/manus-storage/arizona-driveway-b-small_61aab152.webp",
+  drivewayC: "/manus-storage/arizona-driveway-c_fbb29e60.webp",
+  drivewayCSmall: "/manus-storage/arizona-driveway-c-small_4a984350.webp",
+  siteVisit: "/manus-storage/arizona-site-visit_331b7073.webp",
+  siteVisitSmall: "/manus-storage/arizona-site-visit-small_a94dfc45.webp",
+  comparison: "/manus-storage/chipseal-surface-comparison_45bddb13.webp",
+  comparisonSmall: "/manus-storage/chipseal-surface-comparison-small_bea74f99.webp",
 };
-const BRAND_LOGO = "/manus-storage/grand-canyon-state-paving-logo-web_d06ba14c.webp";
-
-const PHONE_HREF = "tel:+19286600330";
-const PHONE_DISPLAY = "(928) 660-0330";
 
 export default function Home() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const closeMenu = () => setMobileMenuOpen(false);
-
   return (
     <div className="min-h-screen bg-[#F4F4F1] pb-[68px] text-[#202428] md:pb-0">
-      <header className="relative z-50">
-        <nav className="sticky top-0 border-b border-white/8 bg-[#1F2428]/98 text-white shadow-xl backdrop-blur" aria-label="Primary navigation">
-          <div className="container flex h-[78px] items-center justify-between gap-5 sm:h-[84px]">
-            <a href="#top" className="flex shrink-0 items-center" aria-label="Grand Canyon State Paving home">
-              <img src={BRAND_LOGO} alt="Grand Canyon State Paving" className="max-h-[68px] w-[220px] object-contain sm:max-h-[74px] sm:w-[270px] xl:w-[280px]" />
-            </a>
-
-            <div className="hidden items-center gap-8 xl:flex">
-              <a href="#services" className="nav-link">Services</a>
-              <a href="#work" className="nav-link">Gallery</a>
-              <a href="#process" className="nav-link">Our Process</a>
-              <a href="#service-area" className="nav-link">Service Area</a>
-            </div>
-
-            <div className="hidden items-center gap-3 md:flex">
-              <a href={PHONE_HREF} className="flex h-11 items-center gap-2 border border-white/20 px-5 text-xs font-extrabold uppercase tracking-[0.08em] transition hover:border-[#F6B900] hover:text-[#F6B900]">
-                <Phone className="size-4" aria-hidden="true" /> Call Now
-              </a>
-              <Button asChild className="button-lift h-11 rounded-none bg-[#F6B900] px-6 text-xs font-extrabold uppercase tracking-[0.08em] text-[#171A1D] hover:bg-[#FFD02B]">
-                <a href="#quote">Request a Quote</a>
-              </Button>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((open) => !open)}
-              className="flex size-11 items-center justify-center border border-white/20 text-white xl:hidden"
-              aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-              aria-expanded={mobileMenuOpen}
-            >
-              {mobileMenuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-            </button>
-          </div>
-
-          {mobileMenuOpen && (
-            <div className="border-t border-white/10 bg-[#191D20] xl:hidden">
-              <div className="container grid gap-px bg-white/10 py-px">
-                {[
-                  ["Services", "#services"],
-                  ["Gallery", "#work"],
-                  ["Our Process", "#process"],
-                  ["Service Area", "#service-area"],
-                ].map(([label, href]) => (
-                  <a key={href} href={href} onClick={closeMenu} className="flex items-center justify-between bg-[#191D20] px-4 py-4 text-sm font-extrabold uppercase tracking-[0.08em] hover:bg-[#242A2E]">
-                    {label}<ChevronRight className="size-4 text-[#F6B900]" />
-                  </a>
-                ))}
-                <a href={PHONE_HREF} className="mt-3 flex h-12 items-center justify-center gap-2 bg-white font-extrabold uppercase tracking-[0.06em] text-[#171A1D]">
-                  <Phone className="size-4" /> {PHONE_DISPLAY}
-                </a>
-                <a href="#quote" onClick={closeMenu} className="mb-4 flex h-12 items-center justify-center bg-[#F6B900] font-extrabold uppercase tracking-[0.06em] text-[#171A1D]">
-                  Request a Quote
-                </a>
-              </div>
-            </div>
-          )}
-        </nav>
-      </header>
+      <SiteHeader />
 
       <main id="top">
-        <section className="hero-road relative isolate overflow-hidden" style={{ backgroundImage: `url(${SURFACE_IMAGES.goldenHour})` }}>
+        <section className="hero-road relative isolate overflow-hidden">
+          <img src={SURFACE_IMAGES.drivewayC} srcSet={`${SURFACE_IMAGES.drivewayCSmall} 640w, ${SURFACE_IMAGES.drivewayC} 1122w`} sizes="100vw" width={1122} height={1402} alt="" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover object-[center_62%]" />
           <div className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,rgba(17,20,22,0.96)_0%,rgba(17,20,22,0.86)_43%,rgba(17,20,22,0.44)_100%)]" />
           <div className="absolute inset-0 -z-10 road-grain opacity-35" />
           <div className="container grid min-h-[760px] gap-12 py-16 lg:grid-cols-[1.03fr_0.97fr] lg:items-center lg:gap-16 lg:py-20">
@@ -156,11 +97,13 @@ export default function Home() {
               </div>
               <p className="max-w-2xl text-lg leading-8 text-[#5E6467] lg:justify-self-end">
                 Chip seal combines a prepared surface, asphalt binder, and aggregate into a practical, textured finish. Grand Canyon State Paving can discuss whether it fits your base, traffic, access, and appearance goals.
+                <a href="/chipseal" className="mt-4 flex w-fit items-center gap-2 text-sm font-extrabold uppercase tracking-[0.08em] text-[#9D7300] hover:text-[#202428]">Watch chip seal explained <ArrowRight className="size-4" /></a>
               </p>
             </div>
 
             <div className="mt-12 grid gap-6 lg:grid-cols-2">
-              <article className="service-card group min-h-[520px]" style={{ backgroundImage: `url(${SURFACE_IMAGES.openSky})` }}>
+              <article className="service-card group min-h-[520px]">
+                <img src={SURFACE_IMAGES.drivewayA} srcSet={`${SURFACE_IMAGES.drivewayASmall} 640w, ${SURFACE_IMAGES.drivewayA} 1122w`} sizes="(min-width: 1024px) 50vw, 100vw" width={1122} height={1402} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[center_58%]" />
                 <div className="relative z-10 flex h-full flex-col justify-end p-7 text-white sm:p-10">
                   <span className="flex size-14 items-center justify-center bg-[#F6B900] text-[#171A1D]"><HomeIcon className="size-6" /></span>
                   <p className="mt-8 text-xs font-extrabold uppercase tracking-[0.16em] text-[#F6B900]">Residential</p>
@@ -173,7 +116,8 @@ export default function Home() {
                 </div>
               </article>
 
-              <article className="service-card group min-h-[520px]" style={{ backgroundImage: `url(${SURFACE_IMAGES.oakTrees})` }}>
+              <article className="service-card group min-h-[520px]">
+                <img src={SURFACE_IMAGES.siteVisit} srcSet={`${SURFACE_IMAGES.siteVisitSmall} 640w, ${SURFACE_IMAGES.siteVisit} 1122w`} sizes="(min-width: 1024px) 50vw, 100vw" width={1122} height={1402} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover object-[center_35%]" />
                 <div className="relative z-10 flex h-full flex-col justify-end p-7 text-white sm:p-10">
                   <span className="flex size-14 items-center justify-center bg-[#F6B900] text-[#171A1D]"><Building2 className="size-6" /></span>
                   <p className="mt-8 text-xs font-extrabold uppercase tracking-[0.16em] text-[#F6B900]">Larger projects</p>
@@ -192,7 +136,8 @@ export default function Home() {
         <section className="slant-top relative bg-[#202529] pb-24 pt-32 text-white sm:pb-28 sm:pt-36">
           <div className="container grid grid-cols-1 gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
             <div className="relative border-8 border-[#F6B900] border-r-0 border-t-0 p-5 pb-0 pl-0">
-              <img src={SURFACE_IMAGES.oakTrees} alt="Illustrative textured driveway winding toward a home beneath oak trees" className="aspect-[4/3] w-full object-cover" loading="lazy" />
+              <img src={SURFACE_IMAGES.comparison} srcSet={`${SURFACE_IMAGES.comparisonSmall} 640w, ${SURFACE_IMAGES.comparison} 1122w`} sizes="(min-width: 1024px) 46vw, 100vw" width={1122} height={1402} alt="Illustrative comparison graphic of a dark asphalt surface and a lighter stone-aggregate surface in the Arizona sun" className="h-auto w-full" loading="lazy" />
+              <p className="mt-3 text-xs leading-5 text-white/55">Illustrative surface comparison. Actual temperature and performance vary with materials and conditions.</p>
             </div>
             <div>
               <p className="section-kicker text-[#F6B900]">Why property owners consider chipseal</p>
@@ -231,19 +176,22 @@ export default function Home() {
               </a>
             </div>
 
-            <div className="mt-12 grid auto-rows-[15rem] gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:auto-rows-[17rem]">
-              <figure className="group relative overflow-hidden sm:row-span-2 lg:col-span-7">
-                <img src={SURFACE_IMAGES.openSky} alt="Illustrative straight textured driveway leading to a rural home" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.025]" loading="lazy" />
-                <figcaption className="gallery-caption"><span>Open-sky driveway</span><small>Illustrative image</small></figcaption>
-              </figure>
-              <figure className="group relative overflow-hidden lg:col-span-5">
-                <img src={SURFACE_IMAGES.goldenHour} alt="Illustrative curved textured driveway at sunset between ranch gates" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.025]" loading="lazy" />
-                <figcaption className="gallery-caption"><span>Ranch approach</span><small>Illustrative image</small></figcaption>
-              </figure>
-              <figure className="group relative overflow-hidden lg:col-span-5">
-                <img src={SURFACE_IMAGES.oakTrees} alt="Illustrative stone-textured driveway leading through oaks to a home" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.025]" loading="lazy" />
-                <figcaption className="gallery-caption"><span>Oak-shaded driveway</span><small>Illustrative image</small></figcaption>
-              </figure>
+            <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
+              {[
+                { image: SURFACE_IMAGES.drivewayA, small: SURFACE_IMAGES.drivewayASmall, title: "Desert driveway", alt: "Illustrative textured driveway beside a desert home with red-rock views" },
+                { image: SURFACE_IMAGES.drivewayB, small: SURFACE_IMAGES.drivewayBSmall, title: "Stone-textured finish", alt: "Illustrative aggregate-textured driveway curving through landscaped desert surroundings" },
+                { image: SURFACE_IMAGES.drivewayC, small: SURFACE_IMAGES.drivewayCSmall, title: "Arizona approach", alt: "Illustrative chipseal-style driveway leading toward an Arizona home" },
+              ].map(({ image, small, title, alt }) => (
+                <figure key={image} className="group overflow-hidden border-b-[5px] border-[#F6B900] bg-[#202529]">
+                  <div className="overflow-hidden">
+                    <img src={image} srcSet={`${small} 640w, ${image} 1122w`} sizes="(min-width: 640px) 33vw, 100vw" width={1122} height={1402} alt={alt} className="aspect-[561/701] h-auto w-full object-contain transition duration-300 group-hover:scale-[1.025]" loading="lazy" />
+                  </div>
+                  <figcaption className="px-5 py-5">
+                    <span className="block font-display text-3xl font-extrabold uppercase leading-none">{title}</span>
+                    <small className="mt-2 block text-[10px] font-bold uppercase tracking-[0.1em] text-white/55">Illustrative image</small>
+                  </figcaption>
+                </figure>
+              ))}
             </div>
             <p className="mt-5 text-sm leading-6 text-white/65">These images are illustrative examples of chip seal-style surfaces, not photographs of completed Grand Canyon State Paving projects. The finish for your property depends on the site and materials selected.</p>
           </div>
@@ -301,38 +249,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="road-grain bg-[#171B1E] pt-16 text-white">
-        <div className="container grid gap-12 pb-14 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_0.8fr]">
-          <div>
-            <a href="#top" className="flex w-fit items-center" aria-label="Grand Canyon State Paving home">
-              <img src={BRAND_LOGO} alt="Grand Canyon State Paving" className="w-[320px] max-w-full" loading="lazy" />
-            </a>
-            <p className="mt-5 max-w-md text-sm leading-7 text-white/55">Chip seal paving for driveways, roads, and larger surfaces. Proudly serving residential and commercial projects across all of Arizona.</p>
-          </div>
-          <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#F6B900]">Explore</p>
-            <div className="mt-5 grid gap-3 text-sm font-bold text-white/65">
-              {[['Services', '#services'], ['Surface Gallery', '#work'], ['Our Process', '#process'], ['Service Area', '#service-area']].map(([label, href]) => <a key={href} href={href} className="footer-link"><ArrowRight className="size-3 text-[#F6B900]" />{label}</a>)}
-            </div>
-          </div>
-          <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#F6B900]">Contact</p>
-            <div className="mt-5 grid gap-3 text-sm font-bold text-white/65">
-              <a href={PHONE_HREF} className="footer-link"><ArrowRight className="size-3 text-[#F6B900]" />{PHONE_DISPLAY}</a>
-              <a href="#quote" className="footer-link"><ArrowRight className="size-3 text-[#F6B900]" />Request a Quote</a>
-              <span className="footer-link"><MapPin className="size-3 text-[#F6B900]" />Serving all of Arizona</span>
-            </div>
-          </div>
-        </div>
-        <div className="border-t border-white/10">
-          <div className="container flex flex-col gap-3 py-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between"><p>© {new Date().getFullYear()} Grand Canyon State Paving. All rights reserved.</p><p>Chip seal specialists · Serving all of Arizona</p></div>
-        </div>
-      </footer>
-
-      <div className="fixed inset-x-0 bottom-0 z-50 grid grid-cols-2 border-t-4 border-[#F6B900] bg-[#171B1E] p-2 shadow-[0_-10px_30px_rgba(0,0,0,0.22)] md:hidden">
-        <a href={PHONE_HREF} className="flex h-12 items-center justify-center gap-2 bg-white font-extrabold uppercase tracking-[0.06em] text-[#171A1D]"><Phone className="size-4" /> Call Now</a>
-        <a href="#quote" className="flex h-12 items-center justify-center bg-[#F6B900] font-extrabold uppercase tracking-[0.06em] text-[#171A1D]">Get a Quote</a>
-      </div>
+      <SiteFooter />
     </div>
   );
 }

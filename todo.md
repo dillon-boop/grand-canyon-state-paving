@@ -13,3 +13,16 @@ This independent copy retains the existing paving-site structure, illustrative i
 - [x] Complete the Arizona rebrand and validation, ready for the final checkpoint and handoff.
 
 Validation is documented in `research/arizona-rebrand-validation.md`. The current preview contains the Arizona changes; the separately provisioned public domain was checked and still showed the earlier copied version at the time of validation.
+
+## Completed request — `/chipseal` and homepage imagery
+
+- [x] Add `/chipseal` featuring the supplied 47-second video in its original 4:5 format.
+- [x] Make the video the hero’s main focus, with only a smaller centered headline and no promotional text column.
+- [x] Match Arizona branding and link the new page from desktop/mobile navigation and homepage service content.
+- [x] Use deployment-safe media storage, native playback controls, no autoplay, and a poster from the supplied video.
+- [x] Replace all homepage images with the five supplied Arizona visuals and responsive optimized WebP assets.
+- [x] Show full portrait driveway images in the gallery and preserve both panels of the comparison graphic.
+- [x] Verify actual video play/pause/seeking, cross-page quote navigation, all images, and layouts at 320/375/768/1024/1440 pixels.
+- [x] Pass TypeScript, 15 tests, production build, and diff checks; final implementation is ready for checkpoint save.
+
+Validation is recorded in `research/chipseal-page-validation.md`.
