@@ -41,8 +41,8 @@ export function QuoteForm() {
         <p className="section-kicker text-[#9D7300]">Request received</p>
         <h3 className="mt-3 font-display text-5xl font-extrabold uppercase leading-[0.88] text-[#1D2124]">Thank you. We’ll be in touch.</h3>
         <p className="mt-5 max-w-md text-sm leading-7 text-[#5E6467]">
-          Global Paving Texas has your request. For time-sensitive questions, call us directly at
-          <a className="font-extrabold text-[#1D2124] underline decoration-[#F6B900] decoration-2 underline-offset-4" href="tel:+18065811574"> (806) 581-1574</a>.
+          Grand Canyon State Paving has your request. For time-sensitive questions, call us directly at
+          <a className="font-extrabold text-[#1D2124] underline decoration-[#F6B900] decoration-2 underline-offset-4" href="tel:+19286600330"> (928) 660-0330</a>.
         </p>
         <Button type="button" onClick={() => setSubmitted(false)} className="button-lift mt-8 h-12 rounded-none bg-[#1D2124] px-7 text-xs font-extrabold uppercase tracking-[0.08em] text-white hover:bg-[#343A3E]">
           Send another request
@@ -67,7 +67,7 @@ export function QuoteForm() {
 
         <div className="space-y-1.5">
           <Label htmlFor="quote-phone" className="text-xs font-extrabold uppercase tracking-[0.06em] text-[#31373A]">Phone</Label>
-          <Input id="quote-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} placeholder="(806) 555-0123" minLength={7} maxLength={32} required className={fieldClass} />
+          <Input id="quote-phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} placeholder="(928) 555-0123" minLength={7} maxLength={32} required className={fieldClass} />
         </div>
 
         <div className="space-y-1.5 sm:col-span-2">
@@ -82,7 +82,7 @@ export function QuoteForm() {
 
       {submitQuote.isError && (
         <div className="mt-5 border-l-4 border-[#C4492C] bg-[#FFF0EC] p-3 text-sm leading-6 text-[#8A2E1A]" role="alert">
-          We couldn’t send your request just now. Please try again or call <a className="font-extrabold underline" href="tel:+18065811574">(806) 581-1574</a>.
+          We couldn’t send your request just now. Please try again or call <a className="font-extrabold underline" href="tel:+19286600330">(928) 660-0330</a>.
         </div>
       )}
 
@@ -91,7 +91,7 @@ export function QuoteForm() {
       </Button>
 
       <p className="mt-4 flex items-center justify-center gap-2 text-center text-xs font-semibold leading-5 text-[#777D80]">
-        <Phone className="size-3.5" aria-hidden="true" /> Prefer to talk? <a href="tel:+18065811574" className="font-bold underline underline-offset-2">Call (806) 581-1574</a>.
+        <Phone className="size-3.5" aria-hidden="true" /> Prefer to talk? <a href="tel:+19286600330" className="font-bold underline underline-offset-2">Call (928) 660-0330</a>.
       </p>
     </form>
   );

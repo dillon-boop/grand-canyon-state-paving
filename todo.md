@@ -1,12 +1,15 @@
-# Global Paving Texas — current task
+# Grand Canyon State Paving — requested rebrand
 
-This is a new, independent copy of the contractor site. The tasks below are limited to the user-supplied identity and imagery; inherited source-project work is not active.
+This independent copy retains the existing paving-site structure, illustrative images, and three-field quote flow. The current work is limited to the user’s Arizona rebrand request.
 
-- [x] Audit the public page, form, metadata, and source for inherited Heritage Asphalt claims.
-- [x] Upload the three supplied illustrations to deployment-safe WebDev storage, with originals outside the project.
-- [x] Rebrand the public site to Global Paving Texas, serving Amarillo to Austin, specializing in chip seal paving, with owner Cliff Cooper and phone (806) 581-1574. Replace former identity, unverifiable family-history claims, former Facebook link, and Jackson/Tennessee references in public UI and metadata.
-- [x] Use the supplied photos as illustrative surface examples, never as documented Global Paving Texas projects.
-- [x] Adapt the newly supplied Global Paving logo to the charcoal-and-road-yellow visual system, preserving its identity and readable lettering, and replace the temporary icon on the site.
-- [x] Optimize uploaded photos for responsive web delivery and validate typecheck, nine tests, build, image loads, contact/quote CTAs, and layout.
+- [x] Adapt the supplied canyon/sun/road logo to the site’s charcoal, white, and road-yellow palette, preserving the company lettering and recognizable identity.
+- [x] Install an optimized transparent logo in the header and footer with responsive sizing.
+- [x] Replace public branding with Grand Canyon State Paving and describe coverage as serving all of Arizona.
+- [x] Remove Cliff Cooper and owner attribution from public copy and metadata.
+- [x] Change all phone displays and call links to (928) 660-0330 / tel:+19286600330, including quote success and error states.
+- [x] Repair copied photo links by uploading the same illustrative assets to this project’s own storage.
+- [x] Update regression tests and verify typecheck, 11 tests, production build, logo and image loading, responsive menus, and layouts at 320/375/768/1024/1440 pixels.
+- [x] Verify quote success, reset, and error UI states with mocked API responses without creating test database records.
+- [x] Complete the Arizona rebrand and validation, ready for the final checkpoint and handoff.
 
-The current version is ready for a checkpoint and preview handoff. No additional business details were invented.
+Validation is documented in `research/arizona-rebrand-validation.md`. The current preview contains the Arizona changes; the separately provisioned public domain was checked and still showed the earlier copied version at the time of validation.

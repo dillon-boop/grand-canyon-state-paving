@@ -19,14 +19,14 @@ import {
 import { useState } from "react";
 
 const SURFACE_IMAGES = {
-  openSky: "/manus-storage/driveway-open-sky-web_4673acbd.webp",
-  goldenHour: "/manus-storage/driveway-golden-hour-web_93740230.webp",
-  oakTrees: "/manus-storage/driveway-oak-trees-web_03b20815.webp",
+  openSky: "/manus-storage/driveway-open-sky-web_1cd421dc.webp",
+  goldenHour: "/manus-storage/driveway-golden-hour-web_e4906b37.webp",
+  oakTrees: "/manus-storage/driveway-oak-trees-web_fc90e4d6.webp",
 };
-const BRAND_LOGO = "/manus-storage/global-paving-texas-logo-web_364e2176.webp";
+const BRAND_LOGO = "/manus-storage/grand-canyon-state-paving-logo-web_d06ba14c.webp";
 
-const PHONE_HREF = "tel:+18065811574";
-const PHONE_DISPLAY = "(806) 581-1574";
+const PHONE_HREF = "tel:+19286600330";
+const PHONE_DISPLAY = "(928) 660-0330";
 
 export default function Home() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -37,12 +37,8 @@ export default function Home() {
       <header className="relative z-50">
         <nav className="sticky top-0 border-b border-white/8 bg-[#1F2428]/98 text-white shadow-xl backdrop-blur" aria-label="Primary navigation">
           <div className="container flex h-[78px] items-center justify-between gap-5 sm:h-[84px]">
-            <a href="#top" className="flex shrink-0 items-center gap-2" aria-label="Global Paving Texas home">
-              <img src={BRAND_LOGO} alt="" className="w-[158px] sm:w-[174px] xl:w-[190px]" />
-              <div className="border-l border-white/25 pl-2 leading-tight">
-                <span className="block text-[10px] font-extrabold uppercase tracking-[0.12em] text-[#F6B900]">Texas</span>
-                <span className="block text-[8px] font-bold uppercase tracking-[0.07em] text-white/65">Chip Seal</span>
-              </div>
+            <a href="#top" className="flex shrink-0 items-center" aria-label="Grand Canyon State Paving home">
+              <img src={BRAND_LOGO} alt="Grand Canyon State Paving" className="max-h-[68px] w-[220px] object-contain sm:max-h-[74px] sm:w-[270px] xl:w-[280px]" />
             </a>
 
             <div className="hidden items-center gap-8 xl:flex">
@@ -104,14 +100,14 @@ export default function Home() {
           <div className="container grid min-h-[760px] gap-12 py-16 lg:grid-cols-[1.03fr_0.97fr] lg:items-center lg:gap-16 lg:py-20">
             <div className="max-w-3xl text-white">
               <div className="mb-6 inline-flex items-center gap-2 border-l-4 border-[#F6B900] bg-black/30 px-4 py-2 text-xs font-extrabold uppercase tracking-[0.16em] text-white/85">
-                <HardHat className="size-4 text-[#F6B900]" aria-hidden="true" /> Cliff Cooper · Owner
+                <HardHat className="size-4 shrink-0 text-[#F6B900]" aria-hidden="true" /> Serving all of Arizona
               </div>
-              <p className="section-kicker text-[#F6B900]">Global Paving Texas · Amarillo to Austin</p>
+              <p className="section-kicker text-[#F6B900]">Grand Canyon State Paving</p>
               <h1 className="mt-4 max-w-4xl font-display text-[clamp(4.4rem,8vw,7.5rem)] font-extrabold uppercase leading-[0.8] tracking-[-0.035em]">
-                Chip seal.<br /><span className="text-[#F6B900]">Texas ready.</span>
+                Chip seal.<br /><span className="text-[#F6B900]">Arizona ready.</span>
               </h1>
               <p className="mt-7 max-w-2xl text-lg font-medium leading-8 text-white/78 sm:text-xl">
-                Chip seal specialists for driveways, private roads, ranch access, parking areas, and larger prepared surfaces. Serving projects from Amarillo to Austin.
+                Chip seal specialists for driveways, private roads, ranch access, parking areas, and larger prepared surfaces. Serving residential and commercial projects throughout Arizona.
               </p>
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
                 <Button asChild className="button-lift h-14 rounded-none bg-[#F6B900] px-8 text-sm font-extrabold uppercase tracking-[0.08em] text-[#171A1D] hover:bg-[#FFD02B]">
@@ -124,7 +120,7 @@ export default function Home() {
               <div className="mt-9 grid max-w-2xl gap-3 border-t border-white/20 pt-6 text-xs font-bold uppercase tracking-[0.07em] text-white/72 sm:grid-cols-3">
                 <span className="flex items-center gap-2"><CheckCircle2 className="size-4 text-[#F6B900]" /> Driveways</span>
                 <span className="flex items-center gap-2"><CheckCircle2 className="size-4 text-[#F6B900]" /> Roads &amp; access</span>
-                <span className="flex items-center gap-2"><CheckCircle2 className="size-4 text-[#F6B900]" /> Amarillo to Austin</span>
+                <span className="flex items-center gap-2"><CheckCircle2 className="size-4 text-[#F6B900]" /> All of Arizona</span>
               </div>
               <p className="mt-4 text-xs text-white/55">Imagery is illustrative.</p>
             </div>
@@ -135,7 +131,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="relative border-t-[10px] border-[#F6B900] bg-white" aria-label="How Global Paving Texas works">
+        <section className="relative border-t-[10px] border-[#F6B900] bg-white" aria-label="How Grand Canyon State Paving works">
           <div className="container grid divide-y divide-[#D9DCDE] lg:grid-cols-3 lg:divide-x lg:divide-y-0">
             {[
               ["01", "We provide a quote", "Tell us about the location, current surface, size, traffic, and the finish you have in mind."],
@@ -159,7 +155,7 @@ export default function Home() {
                 <h2 className="mt-3 font-display text-6xl font-extrabold uppercase leading-[0.82] tracking-tight sm:text-7xl">Chipseal built for the way you use your property.</h2>
               </div>
               <p className="max-w-2xl text-lg leading-8 text-[#5E6467] lg:justify-self-end">
-                Chip seal combines a prepared surface, asphalt binder, and aggregate into a practical, textured finish. Global Paving Texas can discuss whether it fits your base, traffic, access, and appearance goals.
+                Chip seal combines a prepared surface, asphalt binder, and aggregate into a practical, textured finish. Grand Canyon State Paving can discuss whether it fits your base, traffic, access, and appearance goals.
               </p>
             </div>
 
@@ -194,13 +190,13 @@ export default function Home() {
         </section>
 
         <section className="slant-top relative bg-[#202529] pb-24 pt-32 text-white sm:pb-28 sm:pt-36">
-          <div className="container grid gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
+          <div className="container grid grid-cols-1 gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
             <div className="relative border-8 border-[#F6B900] border-r-0 border-t-0 p-5 pb-0 pl-0">
               <img src={SURFACE_IMAGES.oakTrees} alt="Illustrative textured driveway winding toward a home beneath oak trees" className="aspect-[4/3] w-full object-cover" loading="lazy" />
             </div>
             <div>
               <p className="section-kicker text-[#F6B900]">Why property owners consider chipseal</p>
-              <h2 className="mt-4 font-display text-6xl font-extrabold uppercase leading-[0.82] sm:text-7xl">Practical performance. Natural texture.</h2>
+              <h2 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.82] min-[360px]:text-6xl sm:text-7xl">Practical performance. Natural texture.</h2>
               <p className="mt-6 max-w-2xl text-lg leading-8 text-white/66">Every property is different. When the base, drainage, access, and intended use align, chipseal can provide an attractive textured surface with strong rural character.</p>
               <div className="mt-9 grid gap-px bg-white/12 sm:grid-cols-2">
                 {[
@@ -228,7 +224,7 @@ export default function Home() {
             <div className="flex flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
               <div>
                 <p className="section-kicker text-[#F6B900]">Surface inspiration</p>
-                <h2 className="mt-3 font-display text-6xl font-extrabold uppercase leading-[0.82] sm:text-7xl">Picture the possibilities.</h2>
+                <h2 className="mt-3 font-display text-5xl font-extrabold uppercase leading-[0.82] min-[360px]:text-6xl sm:text-7xl">Picture the possibilities.</h2>
               </div>
               <a href="#quote" className="inline-flex items-center gap-2 text-sm font-extrabold uppercase tracking-[0.08em] text-[#F6B900] hover:text-white">
                 Discuss your project <ArrowRight className="size-4" />
@@ -237,7 +233,7 @@ export default function Home() {
 
             <div className="mt-12 grid auto-rows-[15rem] gap-3 sm:grid-cols-2 lg:grid-cols-12 lg:auto-rows-[17rem]">
               <figure className="group relative overflow-hidden sm:row-span-2 lg:col-span-7">
-                <img src={SURFACE_IMAGES.openSky} alt="Illustrative straight textured driveway leading to a Texas-style home" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.025]" loading="lazy" />
+                <img src={SURFACE_IMAGES.openSky} alt="Illustrative straight textured driveway leading to a rural home" className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.025]" loading="lazy" />
                 <figcaption className="gallery-caption"><span>Open-sky driveway</span><small>Illustrative image</small></figcaption>
               </figure>
               <figure className="group relative overflow-hidden lg:col-span-5">
@@ -249,7 +245,7 @@ export default function Home() {
                 <figcaption className="gallery-caption"><span>Oak-shaded driveway</span><small>Illustrative image</small></figcaption>
               </figure>
             </div>
-            <p className="mt-5 text-sm leading-6 text-white/65">These images are illustrative examples of chip seal-style surfaces, not photographs of completed Global Paving Texas projects. The finish for your property depends on the site and materials selected.</p>
+            <p className="mt-5 text-sm leading-6 text-white/65">These images are illustrative examples of chip seal-style surfaces, not photographs of completed Grand Canyon State Paving projects. The finish for your property depends on the site and materials selected.</p>
           </div>
         </section>
 
@@ -290,13 +286,13 @@ export default function Home() {
 
             <aside id="service-area" className="scroll-mt-24 bg-[#202529] p-7 text-white sm:p-10">
               <MapPin className="size-10 text-[#F6B900]" />
-              <p className="section-kicker mt-8 text-[#F6B900]">Texas service area</p>
-              <h2 className="mt-3 font-display text-5xl font-extrabold uppercase leading-[0.86] sm:text-6xl">From Amarillo to Austin.</h2>
-              <p className="mt-5 leading-7 text-white/65">Global Paving Texas serves chip seal projects across the Amarillo-to-Austin corridor. Share your location when requesting a quote so we can confirm availability for your site.</p>
-              <div className="mt-7 flex flex-wrap items-center gap-2" aria-label="Service range from Amarillo to Austin">
-                <span className="border border-white/20 px-3 py-2 text-xs font-extrabold uppercase tracking-[0.06em]">Amarillo</span>
-                <ArrowRight className="size-4 text-[#F6B900]" aria-hidden="true" />
-                <span className="border border-white/20 px-3 py-2 text-xs font-extrabold uppercase tracking-[0.06em]">Austin</span>
+              <p className="section-kicker mt-8 text-[#F6B900]">Statewide Arizona service</p>
+              <h2 className="mt-3 font-display text-5xl font-extrabold uppercase leading-[0.86] sm:text-6xl">Serving all of Arizona.</h2>
+              <p className="mt-5 leading-7 text-white/65">Grand Canyon State Paving serves chip seal projects throughout Arizona. From driveways and ranch access to private roads and parking areas, tell us where your project is located and what you have in mind.</p>
+              <div className="mt-7 flex flex-wrap items-center gap-2" aria-label="Statewide service across Arizona">
+                <span className="border border-white/20 px-3 py-2 text-xs font-extrabold uppercase tracking-[0.06em]">Residential</span>
+                <span className="border border-white/20 px-3 py-2 text-xs font-extrabold uppercase tracking-[0.06em]">Commercial</span>
+                <span className="border border-white/20 px-3 py-2 text-xs font-extrabold uppercase tracking-[0.06em]">Statewide</span>
               </div>
               <p className="mt-5 border-t border-white/12 pt-5 text-xs leading-5 text-white/55">Call to confirm scheduling and project availability for your exact address.</p>
               <a href={PHONE_HREF} className="button-lift mt-8 flex h-14 items-center justify-center gap-2 bg-[#F6B900] px-7 text-sm font-extrabold uppercase tracking-[0.08em] text-[#171A1D] hover:bg-[#FFD02B]"><Phone className="size-5" /> {PHONE_DISPLAY}</a>
@@ -308,12 +304,10 @@ export default function Home() {
       <footer className="road-grain bg-[#171B1E] pt-16 text-white">
         <div className="container grid gap-12 pb-14 sm:grid-cols-2 lg:grid-cols-[1.2fr_0.8fr_0.8fr]">
           <div>
-            <a href="#top" className="flex items-center gap-3">
-              <img src={BRAND_LOGO} alt="" className="w-[240px] max-w-[70vw]" loading="lazy" />
-              <span className="border-l border-white/25 pl-3 text-xs font-extrabold uppercase tracking-[0.12em] text-[#F6B900]">Texas</span>
+            <a href="#top" className="flex w-fit items-center" aria-label="Grand Canyon State Paving home">
+              <img src={BRAND_LOGO} alt="Grand Canyon State Paving" className="w-[320px] max-w-full" loading="lazy" />
             </a>
-            <p className="mt-5 max-w-md text-sm leading-7 text-white/55">Chip seal paving for driveways, roads, and larger surfaces, serving projects from Amarillo to Austin.</p>
-            <p className="mt-5 flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.1em] text-white/75"><HardHat className="size-4 text-[#F6B900]" /> Cliff Cooper · Owner</p>
+            <p className="mt-5 max-w-md text-sm leading-7 text-white/55">Chip seal paving for driveways, roads, and larger surfaces. Proudly serving residential and commercial projects across all of Arizona.</p>
           </div>
           <div>
             <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-[#F6B900]">Explore</p>
@@ -326,12 +320,12 @@ export default function Home() {
             <div className="mt-5 grid gap-3 text-sm font-bold text-white/65">
               <a href={PHONE_HREF} className="footer-link"><ArrowRight className="size-3 text-[#F6B900]" />{PHONE_DISPLAY}</a>
               <a href="#quote" className="footer-link"><ArrowRight className="size-3 text-[#F6B900]" />Request a Quote</a>
-              <span className="footer-link"><MapPin className="size-3 text-[#F6B900]" />Amarillo to Austin, Texas</span>
+              <span className="footer-link"><MapPin className="size-3 text-[#F6B900]" />Serving all of Arizona</span>
             </div>
           </div>
         </div>
         <div className="border-t border-white/10">
-          <div className="container flex flex-col gap-3 py-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between"><p>© {new Date().getFullYear()} Global Paving Texas. All rights reserved.</p><p>Chip seal specialists · Cliff Cooper, owner</p></div>
+          <div className="container flex flex-col gap-3 py-6 text-xs text-white/55 sm:flex-row sm:items-center sm:justify-between"><p>© {new Date().getFullYear()} Grand Canyon State Paving. All rights reserved.</p><p>Chip seal specialists · Serving all of Arizona</p></div>
         </div>
       </footer>
 
