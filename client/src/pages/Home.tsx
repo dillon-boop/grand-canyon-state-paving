@@ -14,6 +14,7 @@ import {
   ShieldCheck,
   Trees,
 } from "lucide-react";
+import { useEffect } from "react";
 
 const SURFACE_IMAGES = {
   drivewayA: "/manus-storage/arizona-driveway-a_1dc29b2c.webp",
@@ -29,6 +30,32 @@ const SURFACE_IMAGES = {
 };
 
 export default function Home() {
+  useEffect(() => {
+    let cancelled = false;
+    let frame = 0;
+    const alignQuote = () => {
+      if (cancelled || window.location.hash !== "#quote") return;
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => {
+          if (!cancelled && window.location.hash === "#quote") {
+            document.getElementById("quote")?.scrollIntoView({ block: "start", behavior: "instant" });
+          }
+        });
+      });
+    };
+
+    // Cross-page hashes can arrive before React has mounted the form.
+    alignQuote();
+    document.fonts.ready.then(alignQuote);
+    window.addEventListener("hashchange", alignQuote);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", alignQuote);
+    };
+  }, []);
+
   return (
     <div className="min-h-screen bg-[#F4F4F1] pb-[68px] text-[#202428] md:pb-0">
       <SiteHeader />
@@ -65,7 +92,7 @@ export default function Home() {
               </div>
             </div>
 
-            <div id="quote" className="scroll-mt-28 lg:justify-self-end">
+            <div id="quote" className="scroll-mt-0 md:scroll-mt-28 lg:justify-self-end">
               <QuoteForm />
             </div>
           </div>

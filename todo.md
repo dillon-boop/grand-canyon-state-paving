@@ -32,3 +32,9 @@ Validation is recorded in `research/chipseal-page-validation.md`.
 Remove all visible “Illustrative image” subtitles, the hero imagery note, comparison note, and gallery disclaimer. Preserve the supplied assets, descriptive gallery titles, Arizona branding, and quote/video behavior. Validate desktop/mobile rendering and run code checks before the final checkpoint.
 
 Caption cleanup completed: all visible illustrative-image subtitles and related image disclaimers are removed, with descriptive gallery titles and supplied images retained. Descriptive alt text remains without the illustrative prefix. Desktop/mobile checks passed on both routes; all 15 tests, TypeScript, production build, and diff checks passed. Final state is ready for checkpoint save.
+
+## Completed request — mobile quote-form alignment
+
+All quote actions now align the top of the form with the top of the mobile viewport. The inherited 112-pixel anchor gap is removed below the desktop breakpoint. Homepage mount, hash-change, and font-readiness handling ensures links from `/chipseal` also scroll correctly after the form is present. Desktop spacing is preserved, and the mobile menu closes before alignment.
+
+Verified 36 quote-link cases across 320, 375, and 430 pixels on both pages, including hero, service, gallery, footer, menu, and fixed-bar actions. Repeated same-hash links and direct `/#quote` loads also passed. Form-top positions were within half a CSS pixel of the viewport top after settling. The actual mobile screenshot was reviewed; all 18 tests, TypeScript, production build, and diff checks passed. No form fields, CTA wording, video, or phone details were changed. Ready for the final checkpoint.
