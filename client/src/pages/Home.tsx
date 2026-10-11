@@ -63,7 +63,6 @@ export default function Home() {
                 <span className="flex items-center gap-2"><CheckCircle2 className="size-4 text-[#F6B900]" /> Roads &amp; access</span>
                 <span className="flex items-center gap-2"><CheckCircle2 className="size-4 text-[#F6B900]" /> All of Arizona</span>
               </div>
-              <p className="mt-4 text-xs text-white/55">Imagery is illustrative.</p>
             </div>
 
             <div id="quote" className="scroll-mt-28 lg:justify-self-end">
@@ -136,8 +135,7 @@ export default function Home() {
         <section className="slant-top relative bg-[#202529] pb-24 pt-32 text-white sm:pb-28 sm:pt-36">
           <div className="container grid grid-cols-1 gap-12 lg:grid-cols-[0.92fr_1.08fr] lg:items-center">
             <div className="relative border-8 border-[#F6B900] border-r-0 border-t-0 p-5 pb-0 pl-0">
-              <img src={SURFACE_IMAGES.comparison} srcSet={`${SURFACE_IMAGES.comparisonSmall} 640w, ${SURFACE_IMAGES.comparison} 1122w`} sizes="(min-width: 1024px) 46vw, 100vw" width={1122} height={1402} alt="Illustrative comparison graphic of a dark asphalt surface and a lighter stone-aggregate surface in the Arizona sun" className="h-auto w-full" loading="lazy" />
-              <p className="mt-3 text-xs leading-5 text-white/55">Illustrative surface comparison. Actual temperature and performance vary with materials and conditions.</p>
+              <img src={SURFACE_IMAGES.comparison} srcSet={`${SURFACE_IMAGES.comparisonSmall} 640w, ${SURFACE_IMAGES.comparison} 1122w`} sizes="(min-width: 1024px) 46vw, 100vw" width={1122} height={1402} alt="Comparison graphic of a dark asphalt surface and a lighter stone-aggregate surface in the Arizona sun" className="h-auto w-full" loading="lazy" />
             </div>
             <div>
               <p className="section-kicker text-[#F6B900]">Why property owners consider chipseal</p>
@@ -178,9 +176,9 @@ export default function Home() {
 
             <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
               {[
-                { image: SURFACE_IMAGES.drivewayA, small: SURFACE_IMAGES.drivewayASmall, title: "Desert driveway", alt: "Illustrative textured driveway beside a desert home with red-rock views" },
-                { image: SURFACE_IMAGES.drivewayB, small: SURFACE_IMAGES.drivewayBSmall, title: "Stone-textured finish", alt: "Illustrative aggregate-textured driveway curving through landscaped desert surroundings" },
-                { image: SURFACE_IMAGES.drivewayC, small: SURFACE_IMAGES.drivewayCSmall, title: "Arizona approach", alt: "Illustrative chipseal-style driveway leading toward an Arizona home" },
+                { image: SURFACE_IMAGES.drivewayA, small: SURFACE_IMAGES.drivewayASmall, title: "Desert driveway", alt: "Textured driveway beside a desert home with red-rock views" },
+                { image: SURFACE_IMAGES.drivewayB, small: SURFACE_IMAGES.drivewayBSmall, title: "Stone-textured finish", alt: "Aggregate-textured driveway curving through landscaped desert surroundings" },
+                { image: SURFACE_IMAGES.drivewayC, small: SURFACE_IMAGES.drivewayCSmall, title: "Arizona approach", alt: "Chipseal-style driveway leading toward an Arizona home" },
               ].map(({ image, small, title, alt }) => (
                 <figure key={image} className="group overflow-hidden border-b-[5px] border-[#F6B900] bg-[#202529]">
                   <div className="overflow-hidden">
@@ -188,12 +186,10 @@ export default function Home() {
                   </div>
                   <figcaption className="px-5 py-5">
                     <span className="block font-display text-3xl font-extrabold uppercase leading-none">{title}</span>
-                    <small className="mt-2 block text-[10px] font-bold uppercase tracking-[0.1em] text-white/55">Illustrative image</small>
                   </figcaption>
                 </figure>
               ))}
             </div>
-            <p className="mt-5 text-sm leading-6 text-white/65">These images are illustrative examples of chip seal-style surfaces, not photographs of completed Grand Canyon State Paving projects. The finish for your property depends on the site and materials selected.</p>
           </div>
         </section>
 

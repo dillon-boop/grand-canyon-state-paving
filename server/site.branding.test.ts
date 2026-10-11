@@ -20,7 +20,7 @@ describe("Grand Canyon State Paving public identity", () => {
     expect(document).toContain("Serving all of Arizona. Call (928) 660-0330");
   });
 
-  it("uses the adapted logo in the shared header and footer and keeps illustrative photo labels", () => {
+  it("uses the adapted logo and supplied photos without illustrative-image subtitles", () => {
     expect(layout).toContain("/manus-storage/grand-canyon-state-paving-logo-web_");
     expect(layout.match(/src=\{BRAND_LOGO\}/g)).toHaveLength(2);
     expect(layout.match(/alt="Grand Canyon State Paving"/g)).toHaveLength(2);
@@ -31,8 +31,11 @@ describe("Grand Canyon State Paving public identity", () => {
     }
     expect(home).not.toMatch(/driveway-open-sky-web|driveway-golden-hour-web|driveway-oak-trees-web/);
     expect(home).toContain("srcSet=");
-    expect(home).toContain('alt="Illustrative comparison graphic');
-    expect(home).toContain("not photographs of completed Grand Canyon State Paving projects");
+    expect(home).toContain('alt="Comparison graphic');
+    expect(home).not.toMatch(/illustrative|not photographs of completed/i);
+    for (const title of ["Desert driveway", "Stone-textured finish", "Arizona approach"]) {
+      expect(home).toContain(title);
+    }
   });
 
   it("uses the new phone number in quote success, error, and default contact states", () => {

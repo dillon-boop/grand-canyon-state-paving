@@ -26,3 +26,9 @@ Validation is documented in `research/arizona-rebrand-validation.md`. The curren
 - [x] Pass TypeScript, 15 tests, production build, and diff checks; final implementation is ready for checkpoint save.
 
 Validation is recorded in `research/chipseal-page-validation.md`.
+
+## Current request — remove image subtitles
+
+Remove all visible “Illustrative image” subtitles, the hero imagery note, comparison note, and gallery disclaimer. Preserve the supplied assets, descriptive gallery titles, Arizona branding, and quote/video behavior. Validate desktop/mobile rendering and run code checks before the final checkpoint.
+
+Caption cleanup completed: all visible illustrative-image subtitles and related image disclaimers are removed, with descriptive gallery titles and supplied images retained. Descriptive alt text remains without the illustrative prefix. Desktop/mobile checks passed on both routes; all 15 tests, TypeScript, production build, and diff checks passed. Final state is ready for checkpoint save.
