@@ -28,6 +28,7 @@ export const quoteRequests = mysqlTable("quoteRequests", {
   status: mysqlEnum("status", ["new", "contacted", "quoted", "closed"]).default("new").notNull(),
   // Nullable so pre-existing leads and older deployed form clients remain valid.
   submissionId: varchar("submissionId", { length: 36 }).unique(),
+  submittedAtMs: bigint("submittedAtMs", { mode: "number" }),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
@@ -54,6 +55,22 @@ export const quoteNotifications = mysqlTable("quoteNotifications", {
   index("quote_notification_due_idx").on(table.status, table.availableAt),
 ]);
 
+export const quoteSheetAppends = mysqlTable("quoteSheetAppends", {
+  id: varchar("id", { length: 36 }).primaryKey(),
+  quoteRequestId: int("quoteRequestId").notNull().unique(),
+  metadataId: int("metadataId").notNull().unique(),
+  valuesJson: text("valuesJson").notNull(),
+  status: mysqlEnum("status", ["pending", "processing", "appended", "failed", "needs-review"]).default("pending").notNull(),
+  attempts: int("attempts").default(0).notNull(),
+  availableAt: bigint("availableAt", { mode: "number" }).notNull(),
+  leaseToken: varchar("leaseToken", { length: 36 }),
+  lockedUntil: bigint("lockedUntil", { mode: "number" }),
+  appendedAt: bigint("appendedAt", { mode: "number" }),
+  lastError: varchar("lastError", { length: 320 }),
+  createdAt: bigint("createdAt", { mode: "number" }).notNull(),
+  updatedAt: bigint("updatedAt", { mode: "number" }).notNull(),
+}, table => [index("quote_sheet_append_due_idx").on(table.status, table.availableAt)]);
+
 export const leadNotificationWorker = mysqlTable("leadNotificationWorker", {
   id: int("id").primaryKey(),
   scheduleCronTaskUid: varchar("schedule_cron_task_uid", { length: 65 }),
@@ -64,3 +81,4 @@ export const leadNotificationWorker = mysqlTable("leadNotificationWorker", {
 export type QuoteRequest = typeof quoteRequests.$inferSelect;
 export type InsertQuoteRequest = typeof quoteRequests.$inferInsert;
 export type QuoteNotification = typeof quoteNotifications.$inferSelect;
+export type QuoteSheetAppend = typeof quoteSheetAppends.$inferSelect;

@@ -2,9 +2,10 @@ import type { TrpcContext } from "./_core/context";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { TRPCError } from "@trpc/server";
 
-const { createQuoteRequest, dispatchNotifications } = vi.hoisted(() => ({ createQuoteRequest: vi.fn(), dispatchNotifications: vi.fn() }));
+const { createQuoteRequest, dispatchNotifications, dispatchSheetAppends } = vi.hoisted(() => ({ createQuoteRequest: vi.fn(), dispatchNotifications: vi.fn(), dispatchSheetAppends: vi.fn() }));
 vi.mock("./db", () => ({ createQuoteRequest }));
 vi.mock("./leadNotifications", () => ({ dispatchNotifications, deliverNotification: vi.fn() }));
+vi.mock("./leadSheetDispatcher", () => ({ dispatchSheetAppends, deliverSheetAppend: vi.fn() }));
 import { appRouter } from "./routers";
 const ctx = { user: null, req: { protocol: "https", headers: {} }, res: {} } as TrpcContext;
 const valid = { name: "Synthetic Quote Test", phone: "928-555-0100", projectType: "residential-driveway" as const };
@@ -40,6 +41,12 @@ describe("quote.submit", () => {
     dispatchNotifications.mockRejectedValue(new Error("provider or outbox temporarily unavailable"));
     await expect(appRouter.createCaller(ctx).quote.submit(valid)).resolves.toEqual({ success: true });
     expect(createQuoteRequest).toHaveBeenCalledTimes(1);
+    expect(dispatchSheetAppends).toHaveBeenCalledWith(17, 1);
+  });
+  it("preserves committed storage and email when Sheets dispatch fails", async () => {
+    dispatchSheetAppends.mockRejectedValueOnce(new Error("Sheets temporarily unavailable"));
+    await expect(appRouter.createCaller(ctx).quote.submit(valid)).resolves.toEqual({ success: true });
+    expect(dispatchNotifications).toHaveBeenCalledWith(17, 1);
   });
   it("preserves a same-key/different-payload conflict rather than silently overwriting", async () => {
     createQuoteRequest.mockRejectedValue(new TRPCError({ code: "CONFLICT", message: "Different submission" }));

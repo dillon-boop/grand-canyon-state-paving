@@ -1,7 +1,7 @@
 import { and, desc, eq, inArray, isNull, lte, or, sql } from "drizzle-orm";
 import { randomUUID } from "node:crypto";
 import { TRPCError } from "@trpc/server";
-import { leadNotificationWorker, quoteNotifications, quoteRequests } from "../drizzle/schema";
+import { leadNotificationWorker, quoteNotifications, quoteRequests, quoteSheetAppends } from "../drizzle/schema";
 import { getDb } from "./db";
 import { SAFE_RETRY_WINDOW_MS } from "./leadEmail";
 
@@ -90,7 +90,11 @@ export async function adminLeadPage(page: number) {
     lockedUntil: quoteNotifications.lockedUntil,
     providerMessageId: quoteNotifications.providerMessageId, acceptedAt: quoteNotifications.acceptedAt,
   }).from(quoteNotifications).where(inArray(quoteNotifications.quoteRequestId, ids)) : [];
-  return leads.map(lead => ({ ...lead, notifications: notifications.filter(job => job.quoteRequestId === lead.id) }));
+  const appends = ids.length ? await db.select({ id: quoteSheetAppends.id, quoteRequestId: quoteSheetAppends.quoteRequestId,
+    status: quoteSheetAppends.status, attempts: quoteSheetAppends.attempts, lastError: quoteSheetAppends.lastError,
+    lockedUntil: quoteSheetAppends.lockedUntil, appendedAt: quoteSheetAppends.appendedAt,
+  }).from(quoteSheetAppends).where(inArray(quoteSheetAppends.quoteRequestId, ids)) : [];
+  return leads.map(lead => ({ ...lead, notifications: notifications.filter(job => job.quoteRequestId === lead.id), sheetAppend: appends.find(job => job.quoteRequestId === lead.id) ?? null }));
 }
 
 export async function workerStatus() {

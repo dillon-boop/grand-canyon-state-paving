@@ -56,13 +56,17 @@ with sync_playwright() as p:
 
     page = browser.new_page(viewport={"width": 1440, "height": 900})
     admin = {"id": 1, "role": "admin", "name": "Synthetic Admin", "email": "admin@example.test"}
+    sheet_state = {"id": "4db8682d-5bdc-4e6e-9fa0-505b85f8a0b4", "status": "failed", "attempts": 1, "lockedUntil": None, "lastError": "Sheets runtime not configured"}
     def admin_handler(route):
         from urllib.parse import urlparse, unquote
         names = unquote(urlparse(route.request.url).path.split('/api/trpc/')[1]).split(',')
+        if "leadAdmin.retrySheet" in names:
+            sheet_state.update({"status": "appended", "lastError": None})
         values = {
             "auth.me": admin,
-            "leadAdmin.status": {"emailReady": False, "emailError": "Configure RESEND_API_KEY and LEAD_EMAIL_FROM", "recipients": ["dillon@ajaxdigital.com"], "worker": None},
-            "leadAdmin.list": [{"id": 17, "name": "Synthetic Admin Lead", "phone": "928-555-0100", "projectType": "residential-driveway", "status": "new", "createdAt": "2026-11-22T19:00:00Z", "notifications": [{"id": "4db8682d-5bdc-4e6e-9fa0-505b85f8a0b4", "recipient": "dillon@ajaxdigital.com", "status": "failed", "attempts": 0, "lastError": "Email not configured", "lockedUntil": None, "providerMessageId": None}]}],
+            "leadAdmin.status": {"emailReady": False, "emailError": "Configure RESEND_API_KEY and LEAD_EMAIL_FROM", "recipients": ["dillon@ajaxdigital.com"], "worker": None, "sheetsReady": False, "sheetsError": "Configure protected renewable Google credentials"},
+            "leadAdmin.list": [{"id": 17, "name": "Synthetic Admin Lead", "phone": "928-555-0100", "projectType": "residential-driveway", "status": "new", "createdAt": "2026-11-22T19:00:00Z", "sheetAppend": sheet_state, "notifications": [{"id": "4db8682d-5bdc-4e6e-9fa0-505b85f8a0b4", "recipient": "dillon@ajaxdigital.com", "status": "failed", "attempts": 0, "lastError": "Email not configured", "lockedUntil": None, "providerMessageId": None}]}],
+            "leadAdmin.retrySheet": {"queued": True, "reason": "queued"},
         }
         assert all(name in values for name in names), names
         payload = [{"result": {"data": {"json": values[name]}}} for name in names]
@@ -72,8 +76,12 @@ with sync_playwright() as p:
     page.get_by_role("heading", name="Leads & email notifications").wait_for()
     page.get_by_text("Email not configured", exact=True).wait_for()
     assert page.get_by_role("button", name="Retry safely").is_visible()
+    page.get_by_text("Sheets runtime not configured", exact=True).wait_for()
+    page.get_by_role("button", name="Retry Sheets safely").click()
+    page.get_by_text("Sheets: Append confirmed", exact=True).wait_for()
+    assert page.get_by_role("button", name="Retry Sheets safely").count() == 0
     page.screenshot(path="/home/ubuntu/screenshots/lead-admin-synthetic.png", full_page=True)
-    results.append({"adminStatus": "synthetic mock only", "credentialBlockerVisible": True, "retryVisible": True})
+    results.append({"adminStatus": "synthetic mock only", "credentialBlockerVisible": True, "retryVisible": True, "sheetsRetryMockOnly": True, "noLiveSheetWrites": True})
     page.close()
     browser.close()
 

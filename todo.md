@@ -46,6 +46,17 @@ Verified 36 quote-link cases across 320, 375, and 430 pixels on both pages, incl
 - [x] Add explicit email notification code to dillon@ajaxdigital.com with deduplicated optional existing client recipients; no prior client recipient was configured.
 - [x] Add protected notification status and safe manual retry; prepare deployment-native automatic retry.
 - [x] Validate storage failure, mocked provider failure, real database concurrency/rollback, authorization, form states, and existing regressions safely.
-- [ ] Save a checkpoint and clearly distinguish deployment, credential, schedule, provider acceptance, and delivery status.
+- [x] Save a checkpoint (4aebcf01) and clearly distinguish deployment, credential, schedule, provider acceptance, and delivery status.
 
 Activation blockers: protected RESEND_API_KEY and verified LEAD_EMAIL_FROM have not been supplied; the new code/callback must be published before creating the platform Heartbeat. No provider acceptance or inbox delivery is claimed. Validation details are recorded in research/lead-handling.md. One clearly labeled synthetic lead is retained, and the pre-existing lead was not opened or changed.
+
+## Additional request — authenticated duplicate-safe Sheet1 appends
+
+- [x] Add a new-only immutable spreadsheet outbox in the same quote transaction; preserve historical leads and do not backfill.
+- [x] Map Date, Account, Name, Phone, Email, Service, Notes to exactly seven literal strings with submitted data only, blanks for unavailable fields, and unchanged phone formatting.
+- [x] Implement server-only renewable OAuth or already-authorized service-account credentials, fixed spreadsheet/Sheet1 targeting, read-only header checks, and atomic append/duplicate markers.
+- [x] Add protected spreadsheet configuration/status/retry UI and extend the application-native authenticated retry callback.
+- [x] Validate with 99 passing ordinary mock/regression tests and safe browser mocks; make no live Sheets test rows or other-project changes.
+- [x] Prepare the completed implementation and explicit credential/publication/append-status distinctions for checkpoint save.
+
+Sheets activation is blocked by missing protected GOOGLE_SHEETS_CREDENTIALS_JSON. The pending/interrupted email credential form remains unconfirmed and was not replaced. No Sheets append or email delivery has been performed. The preceding storage/admin checkpoint is live; the Sheets extension must be published before the extended retry worker is activated. No headers, sharing, existing rows, or other websites were changed.

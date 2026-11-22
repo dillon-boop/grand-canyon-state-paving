@@ -1,9 +1,10 @@
 import { eq, sql } from "drizzle-orm";
-import { randomUUID } from "node:crypto";
+import { randomInt, randomUUID } from "node:crypto";
 import { TRPCError } from "@trpc/server";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertQuoteRequest, InsertUser, quoteNotifications, quoteRequests, users } from "../drizzle/schema";
+import { InsertQuoteRequest, InsertUser, quoteNotifications, quoteRequests, quoteSheetAppends, users } from "../drizzle/schema";
 import { notificationRecipients } from "./leadEmail";
+import { sheetRowValues } from "./leadSheets";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -102,7 +103,7 @@ export async function createQuoteRequest(request: InsertQuoteRequest) {
   const submissionId = request.submissionId ?? randomUUID();
   return db.transaction(async tx => {
     // A duplicate UUID takes the quote-row lock without overwriting any lead data.
-    await tx.insert(quoteRequests).values({ ...request, submissionId }).onDuplicateKeyUpdate({
+    await tx.insert(quoteRequests).values({ ...request, submissionId, submittedAtMs: Date.now() }).onDuplicateKeyUpdate({
       set: { id: sql`${quoteRequests.id}` },
     });
     const [lead] = await tx.select().from(quoteRequests).where(eq(quoteRequests.submissionId, submissionId)).limit(1).for("update");
@@ -118,6 +119,18 @@ export async function createQuoteRequest(request: InsertQuoteRequest) {
         id: randomUUID(), quoteRequestId: lead.id, recipient,
         status: "pending" as const, availableAt: now, createdAt: now, updatedAt: now,
       })));
+    }
+    // Old deployed clients/rows have no submittedAtMs. Do not create Sheets
+    // intents for those historical leads, even if an old UUID is retried.
+    if (lead.submittedAtMs !== null) {
+      const existingSheet = await tx.select({ id: quoteSheetAppends.id }).from(quoteSheetAppends)
+        .where(eq(quoteSheetAppends.quoteRequestId, lead.id)).limit(1).for("update");
+      if (existingSheet.length === 0) {
+        const now = Date.now();
+        await tx.insert(quoteSheetAppends).values({ id: randomUUID(), quoteRequestId: lead.id,
+          metadataId: randomInt(1, 2_000_000_000), valuesJson: JSON.stringify(sheetRowValues(lead)),
+          status: "pending", availableAt: now, createdAt: now, updatedAt: now });
+      }
     }
     return { id: lead.id };
   });

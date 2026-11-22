@@ -16,6 +16,8 @@
   {
     "adminStatus": "synthetic mock only",
     "credentialBlockerVisible": true,
-    "retryVisible": true
+    "retryVisible": true,
+    "sheetsRetryMockOnly": true,
+    "noLiveSheetWrites": true
   }
 ]

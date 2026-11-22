@@ -3,6 +3,7 @@ import { z } from "zod";
 import { TRPCError } from "@trpc/server";
 import { createQuoteRequest } from "./db";
 import { dispatchNotifications } from "./leadNotifications";
+import { dispatchSheetAppends } from "./leadSheetDispatcher";
 import { leadAdminRouter } from "./leadAdminRouter";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
@@ -48,6 +49,11 @@ export const appRouter = router({
           await dispatchNotifications(lead.id, 1);
         } catch {
           console.warn("[Lead notification] Dispatch deferred; the committed lead and outbox are retained.");
+        }
+        try {
+          await dispatchSheetAppends(lead.id, 1);
+        } catch {
+          console.warn("[Lead Sheets] Dispatch deferred; the committed lead and append intent are retained.");
         }
 
         return { success: true } as const;
