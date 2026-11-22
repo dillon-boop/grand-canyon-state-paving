@@ -1,0 +1,21 @@
+[
+  {
+    "width": 375,
+    "failurePreservesFields": true,
+    "retryReusesIdentity": true,
+    "newRequestRotatesIdentity": true,
+    "publicFields": 3
+  },
+  {
+    "width": 1440,
+    "failurePreservesFields": true,
+    "retryReusesIdentity": true,
+    "newRequestRotatesIdentity": true,
+    "publicFields": 3
+  },
+  {
+    "adminStatus": "synthetic mock only",
+    "credentialBlockerVisible": true,
+    "retryVisible": true
+  }
+]

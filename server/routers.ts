@@ -1,6 +1,9 @@
 import { COOKIE_NAME } from "@shared/const";
 import { z } from "zod";
+import { TRPCError } from "@trpc/server";
 import { createQuoteRequest } from "./db";
+import { dispatchNotifications } from "./leadNotifications";
+import { leadAdminRouter } from "./leadAdminRouter";
 import { getSessionCookieOptions } from "./_core/cookies";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
@@ -30,19 +33,27 @@ export const appRouter = router({
             "commercial-lot",
             "private-road",
           ]),
+          submissionId: z.string().uuid().optional(),
         })
       )
       .mutation(async ({ input }) => {
-        await createQuoteRequest({
-          ...input,
-          email: null,
-          location: "",
-          details: "",
-        });
+        let lead: { id: number };
+        try {
+          lead = await createQuoteRequest({ ...input, email: null, location: "", details: "" });
+        } catch (error) {
+          if (error instanceof TRPCError && error.code === "CONFLICT") throw error;
+          throw new TRPCError({ code: "INTERNAL_SERVER_ERROR", message: "We couldn’t save your request just now. Please retry or call (928) 660-0330." });
+        }
+        try {
+          await dispatchNotifications(lead.id, 1);
+        } catch {
+          console.warn("[Lead notification] Dispatch deferred; the committed lead and outbox are retained.");
+        }
 
         return { success: true } as const;
       }),
   }),
+  leadAdmin: leadAdminRouter,
 });
 
 export type AppRouter = typeof appRouter;

@@ -1,17 +1,7 @@
-import { int, mysqlEnum, mysqlTable, text, timestamp, varchar } from "drizzle-orm/mysql-core";
+import { bigint, index, int, mysqlEnum, mysqlTable, text, timestamp, uniqueIndex, varchar } from "drizzle-orm/mysql-core";
 
-/**
- * Core user table backing auth flow.
- * Extend this file with additional tables as your product grows.
- * Columns use camelCase to match both database fields and generated types.
- */
 export const users = mysqlTable("users", {
-  /**
-   * Surrogate primary key. Auto-incremented numeric value managed by the database.
-   * Use this for relations between tables.
-   */
   id: int("id").autoincrement().primaryKey(),
-  /** Manus OAuth identifier (openId) returned from the OAuth callback. Unique per user. */
   openId: varchar("openId", { length: 64 }).notNull().unique(),
   name: text("name"),
   email: varchar("email", { length: 320 }),
@@ -31,20 +21,46 @@ export const quoteRequests = mysqlTable("quoteRequests", {
   phone: varchar("phone", { length: 32 }).notNull(),
   email: varchar("email", { length: 320 }),
   projectType: mysqlEnum("projectType", [
-    "residential-driveway",
-    "commercial-lot",
-    "private-road",
-    "farm-access",
-    "other",
+    "residential-driveway", "commercial-lot", "private-road", "farm-access", "other",
   ]).notNull(),
   location: varchar("location", { length: 180 }).notNull(),
   details: text("details").notNull(),
-  status: mysqlEnum("status", ["new", "contacted", "quoted", "closed"])
-    .default("new")
-    .notNull(),
+  status: mysqlEnum("status", ["new", "contacted", "quoted", "closed"]).default("new").notNull(),
+  // Nullable so pre-existing leads and older deployed form clients remain valid.
+  submissionId: varchar("submissionId", { length: 36 }).unique(),
   createdAt: timestamp("createdAt").defaultNow().notNull(),
   updatedAt: timestamp("updatedAt").defaultNow().onUpdateNow().notNull(),
 });
 
+export const quoteNotifications = mysqlTable("quoteNotifications", {
+  id: varchar("id", { length: 36 }).primaryKey(),
+  quoteRequestId: int("quoteRequestId").notNull(),
+  recipient: varchar("recipient", { length: 320 }).notNull(),
+  status: mysqlEnum("status", ["pending", "processing", "accepted", "failed", "needs-review"]).default("pending").notNull(),
+  attempts: int("attempts").default(0).notNull(),
+  availableAt: bigint("availableAt", { mode: "number" }).notNull(),
+  leaseToken: varchar("leaseToken", { length: 36 }),
+  lockedUntil: bigint("lockedUntil", { mode: "number" }),
+  firstAttemptAt: bigint("firstAttemptAt", { mode: "number" }),
+  // Freeze the exact provider payload before first send; retries must not change it.
+  payload: text("payload"),
+  providerMessageId: varchar("providerMessageId", { length: 128 }),
+  acceptedAt: bigint("acceptedAt", { mode: "number" }),
+  lastError: varchar("lastError", { length: 320 }),
+  createdAt: bigint("createdAt", { mode: "number" }).notNull(),
+  updatedAt: bigint("updatedAt", { mode: "number" }).notNull(),
+}, table => [
+  uniqueIndex("quote_notification_recipient_unique").on(table.quoteRequestId, table.recipient),
+  index("quote_notification_due_idx").on(table.status, table.availableAt),
+]);
+
+export const leadNotificationWorker = mysqlTable("leadNotificationWorker", {
+  id: int("id").primaryKey(),
+  scheduleCronTaskUid: varchar("schedule_cron_task_uid", { length: 65 }),
+  lastRunAt: bigint("lastRunAt", { mode: "number" }),
+  lastError: varchar("lastError", { length: 320 }),
+}, table => [index("lead_worker_task_uid_idx").on(table.scheduleCronTaskUid)]);
+
 export type QuoteRequest = typeof quoteRequests.$inferSelect;
 export type InsertQuoteRequest = typeof quoteRequests.$inferInsert;
+export type QuoteNotification = typeof quoteNotifications.$inferSelect;

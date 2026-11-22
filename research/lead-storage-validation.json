@@ -1,0 +1,14 @@
+{
+  "submissionId": "346f2cb5-3cb8-429c-9298-703e67a55293",
+  "quoteId": 30001,
+  "notificationId": "066ad0a2-5e07-4ce9-95f5-6f7ad15238a8",
+  "concurrentRetries": 3,
+  "quoteRows": 1,
+  "notificationRows": 1,
+  "rollbackVerified": true,
+  "originalLeadCountBefore": 1,
+  "originalLeadCountAfter": 1,
+  "notificationStatus": "failed",
+  "providerAccepted": false,
+  "checkedAt": "2026-11-22T19:22:36.848Z"
+}

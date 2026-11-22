@@ -1,6 +1,9 @@
-import { eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
+import { randomUUID } from "node:crypto";
+import { TRPCError } from "@trpc/server";
 import { drizzle } from "drizzle-orm/mysql2";
-import { InsertQuoteRequest, InsertUser, quoteRequests, users } from "../drizzle/schema";
+import { InsertQuoteRequest, InsertUser, quoteNotifications, quoteRequests, users } from "../drizzle/schema";
+import { notificationRecipients } from "./leadEmail";
 import { ENV } from './_core/env';
 
 let _db: ReturnType<typeof drizzle> | null = null;
@@ -95,5 +98,27 @@ export async function createQuoteRequest(request: InsertQuoteRequest) {
     throw new Error("Database is not available");
   }
 
-  await db.insert(quoteRequests).values(request);
+  const recipients = notificationRecipients();
+  const submissionId = request.submissionId ?? randomUUID();
+  return db.transaction(async tx => {
+    // A duplicate UUID takes the quote-row lock without overwriting any lead data.
+    await tx.insert(quoteRequests).values({ ...request, submissionId }).onDuplicateKeyUpdate({
+      set: { id: sql`${quoteRequests.id}` },
+    });
+    const [lead] = await tx.select().from(quoteRequests).where(eq(quoteRequests.submissionId, submissionId)).limit(1).for("update");
+    if (!lead) throw new Error("Quote write could not be verified");
+    if (lead.name !== request.name || lead.phone !== request.phone || lead.projectType !== request.projectType) {
+      throw new TRPCError({ code: "CONFLICT", message: "This request reference belongs to a different submission. Please start a new request." });
+    }
+    const existing = await tx.select({ id: quoteNotifications.id }).from(quoteNotifications)
+      .where(eq(quoteNotifications.quoteRequestId, lead.id)).limit(1).for("update");
+    if (existing.length === 0) {
+      const now = Date.now();
+      await tx.insert(quoteNotifications).values(recipients.map(recipient => ({
+        id: randomUUID(), quoteRequestId: lead.id, recipient,
+        status: "pending" as const, availableAt: now, createdAt: now, updatedAt: now,
+      })));
+    }
+    return { id: lead.id };
+  });
 }

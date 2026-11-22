@@ -3,7 +3,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { trpc } from "@/lib/trpc";
 import { CheckCircle2, Loader2, Phone } from "lucide-react";
-import { FormEvent, useState } from "react";
+import { FormEvent, useRef, useState } from "react";
 
 type ProjectType = "residential-driveway" | "commercial-lot" | "private-road";
 
@@ -18,18 +18,29 @@ const fieldClass = "h-12 rounded-none border-[#CED1D3] bg-[#F7F7F4] px-3 text-[#
 export function QuoteForm() {
   const [form, setForm] = useState(initialForm);
   const [submitted, setSubmitted] = useState(false);
+  const attempt = useRef<{ id: string; signature: string } | null>(null);
+  const submitting = useRef(false);
 
   const submitQuote = trpc.quote.submit.useMutation({
     onSuccess: () => {
       setSubmitted(true);
       setForm(initialForm);
+      attempt.current = null;
     },
+    onSettled: () => { submitting.current = false; },
   });
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (submitting.current) return;
+    const input = { ...form, name: form.name.trim(), phone: form.phone.trim() };
+    const signature = JSON.stringify(input);
+    if (!attempt.current || attempt.current.signature !== signature) {
+      attempt.current = { id: crypto.randomUUID(), signature };
+    }
+    submitting.current = true;
     setSubmitted(false);
-    submitQuote.mutate(form);
+    submitQuote.mutate({ ...input, submissionId: attempt.current.id });
   }
 
   if (submitted) {

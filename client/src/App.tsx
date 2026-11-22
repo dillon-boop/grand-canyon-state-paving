@@ -6,6 +6,12 @@ import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
 import Chipseal from "./pages/Chipseal";
+import { lazy, Suspense } from "react";
+
+const AdminLeads = lazy(() => import("./pages/AdminLeads"));
+function AdminLeadRoute() {
+  return <Suspense fallback={<p role="status" className="p-8">Loading admin tools…</p>}><AdminLeads /></Suspense>;
+}
 
 function Router() {
   // make sure to consider if you need authentication for certain routes
@@ -13,6 +19,7 @@ function Router() {
     <Switch>
       <Route path={"/"} component={Home} />
       <Route path={"/chipseal"} component={Chipseal} />
+      <Route path={"/admin/leads"} component={AdminLeadRoute} />
       <Route path={"/404"} component={NotFound} />
       {/* Final fallback route */}
       <Route component={NotFound} />

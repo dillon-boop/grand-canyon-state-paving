@@ -38,3 +38,14 @@ Caption cleanup completed: all visible illustrative-image subtitles and related 
 All quote actions now align the top of the form with the top of the mobile viewport. The inherited 112-pixel anchor gap is removed below the desktop breakpoint. Homepage mount, hash-change, and font-readiness handling ensures links from `/chipseal` also scroll correctly after the form is present. Desktop spacing is preserved, and the mobile menu closes before alignment.
 
 Verified 36 quote-link cases across 320, 375, and 430 pixels on both pages, including hero, service, gallery, footer, menu, and fixed-bar actions. Repeated same-hash links and direct `/#quote` loads also passed. Form-top positions were within half a CSS pixel of the viewport top after settling. The actual mobile screenshot was reviewed; all 18 tests, TypeScript, production build, and diff checks passed. No form fields, CTA wording, video, or phone details were changed. Ready for the final checkpoint.
+
+## Current request — durable leads and explicit admin email
+
+- [x] Inspect the current live site, existing quote storage, database structure, and notification configuration without reading customer information.
+- [x] Preserve existing leads and make quote/outbox writes atomic; add hidden request idempotency.
+- [x] Add explicit email notification code to dillon@ajaxdigital.com with deduplicated optional existing client recipients; no prior client recipient was configured.
+- [x] Add protected notification status and safe manual retry; prepare deployment-native automatic retry.
+- [x] Validate storage failure, mocked provider failure, real database concurrency/rollback, authorization, form states, and existing regressions safely.
+- [ ] Save a checkpoint and clearly distinguish deployment, credential, schedule, provider acceptance, and delivery status.
+
+Activation blockers: protected RESEND_API_KEY and verified LEAD_EMAIL_FROM have not been supplied; the new code/callback must be published before creating the platform Heartbeat. No provider acceptance or inbox delivery is claimed. Validation details are recorded in research/lead-handling.md. One clearly labeled synthetic lead is retained, and the pre-existing lead was not opened or changed.
