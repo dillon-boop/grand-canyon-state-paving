@@ -1,0 +1,33 @@
+{
+  "assets": 31,
+  "responsive": [
+    {
+      "width": 375,
+      "route": "/",
+      "passed": true
+    },
+    {
+      "width": 375,
+      "route": "/chipseal/",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "route": "/",
+      "passed": true
+    },
+    {
+      "width": 1440,
+      "route": "/chipseal/",
+      "passed": true
+    }
+  ],
+  "mockOnly": true,
+  "form": {
+    "failClosed": true,
+    "durableConfirmationRequired": true,
+    "retryIdStable": true,
+    "phonePreserved": true,
+    "mockRequests": 3
+  }
+}

@@ -1,0 +1,188 @@
+[
+  {
+    "path": "handoff/assets/manus-storage/arizona-driveway-a-small_7fe46021.webp",
+    "source": "https://www.gcstatepaving.com/manus-storage/arizona-driveway-a-small_7fe46021.webp",
+    "bytes": 185890,
+    "sha256": "c41f085d818b2d307996abf620fd39a4ccfb43975d4a7f6246b557996a7e9f15"
+  },
+  {
+    "path": "handoff/assets/manus-storage/arizona-driveway-a_1dc29b2c.webp",
+    "source": "https://www.gcstatepaving.com/manus-storage/arizona-driveway-a_1dc29b2c.webp",
+    "bytes": 562926,
+    "sha256": "fd4df263bd07de9faf05dc42806302fcebbe7ed5f29abc50dfd38de2f011116d"
+  },
+  {
+    "path": "handoff/assets/manus-storage/arizona-driveway-b-small_61aab152.webp",
+    "source": "https://www.gcstatepaving.com/manus-storage/arizona-driveway-b-small_61aab152.webp",
+    "bytes": 184374,
+    "sha256": "30ff16a54537f2ca32863a0304463376bb2ddf16a5bc44d88917c0e2dc779285"
+  },
+  {
+    "path": "handoff/assets/manus-storage/arizona-driveway-b_1f144a36.webp",
+    "source": "https://www.gcstatepaving.com/manus-storage/arizona-driveway-b_1f144a36.webp",
+    "bytes": 546900,
+    "sha256": "b928b80753c872b682207be3c558ce672ad618a8afb948a17e1ef6b299f90e19"
+  },
+  {
+    "path": "handoff/assets/manus-storage/arizona-driveway-c-small_4a984350.webp",
+    "source": "https://www.gcstatepaving.com/manus-storage/arizona-driveway-c-small_4a984350.webp",
+    "bytes": 181754,
+    "sha256": "44cec8ee4900b979afda829e359238031ad93638f7ae4c3bddcff743c33a0874"
+  },
+  {
+    "path": "handoff/assets/manus-storage/arizona-driveway-c_fbb29e60.webp",
+    "source": "https://www.gcstatepaving.com/manus-storage/arizona-driveway-c_fbb29e60.webp",
+    "bytes": 542294,
+    "sha256": "fb174fd84c7f62fbe29ecb62039bf139f26c0b46eba86131ab362f55408e964a"
+  },
+  {
+    "path": "handoff/assets/manus-storage/arizona-site-visit-small_a94dfc45.webp",
+    "source": "https://www.gcstatepaving.com/manus-storage/arizona-site-visit-small_a94dfc45.webp",
+    "bytes": 134198,
+    "sha256": "ee5c60052dae85e1038e71b0b14b29e0a43e3fccc830ab17c11b10e79dc9afa8"
+  },
+  {
+    "path": "handoff/assets/manus-storage/arizona-site-visit_331b7073.webp",
+    "source": "https://www.gcstatepaving.com/manus-storage/arizona-site-visit_331b7073.webp",
+    "bytes": 349718,
+    "sha256": "a565212745c0746b9db0b289df87206988eedab0a1b0beda83396290e9696b71"
+  },
+  {
+    "path": "handoff/assets/manus-storage/chipseal-explainer_3dd1263c.mp4",
+    "source": "https://www.gcstatepaving.com/manus-storage/chipseal-explainer_3dd1263c.mp4",
+    "bytes": 11510646,
+    "sha256": "b2a1cda8d02828e630a56a7e44aef4b5debb865abfa92107c43fc750b6335452"
+  },
+  {
+    "path": "handoff/assets/manus-storage/chipseal-poster-final_32c2f411.webp",
+    "source": "https://www.gcstatepaving.com/manus-storage/chipseal-poster-final_32c2f411.webp",
+    "bytes": 210360,
+    "sha256": "a9d7d119fd359781ba42ff67c4c33e39e9f7a6b6684788857c5cfb7dd480a3c6"
+  },
+  {
+    "path": "handoff/assets/manus-storage/chipseal-surface-comparison-small_bea74f99.webp",
+    "source": "https://www.gcstatepaving.com/manus-storage/chipseal-surface-comparison-small_bea74f99.webp",
+    "bytes": 140448,
+    "sha256": "a8b260a5ae4e06a889b1f2dbd09f5891c208723e34920eaa931fea5b8992b646"
+  },
+  {
+    "path": "handoff/assets/manus-storage/chipseal-surface-comparison_45bddb13.webp",
+    "source": "https://www.gcstatepaving.com/manus-storage/chipseal-surface-comparison_45bddb13.webp",
+    "bytes": 350020,
+    "sha256": "d9b7c14a6e181d09420eb0821f8208d521c32e092e014a5af46ec1ca2f0ff2a4"
+  },
+  {
+    "path": "handoff/assets/manus-storage/grand-canyon-state-paving-logo-web_d06ba14c.webp",
+    "source": "https://www.gcstatepaving.com/manus-storage/grand-canyon-state-paving-logo-web_d06ba14c.webp",
+    "bytes": 76490,
+    "sha256": "e4a17f2191381371b887729748f4bc23c50c424245075e5b8be2a38b135c42d4"
+  },
+  {
+    "path": "handoff/assets/fonts/HTxwL3I-JCGChYJ8VI-L6OO_au7B46r2_3E.ttf",
+    "source": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B46r2_3E.ttf",
+    "bytes": 87120,
+    "sha256": "7dde307fa887fc65ff5830cfada77a7decc5dae8d3c816c9d39ba3f1af1c4ed7"
+  },
+  {
+    "path": "handoff/assets/fonts/HTxwL3I-JCGChYJ8VI-L6OO_au7B47b1_3E.ttf",
+    "source": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B47b1_3E.ttf",
+    "bytes": 87556,
+    "sha256": "73bc9e17231e9073780d3c81574c7253cecd5645c93544df1a935054b39a364f"
+  },
+  {
+    "path": "handoff/assets/fonts/HTxwL3I-JCGChYJ8VI-L6OO_au7B4873_3E.ttf",
+    "source": "https://fonts.gstatic.com/s/barlowcondensed/v13/HTxwL3I-JCGChYJ8VI-L6OO_au7B4873_3E.ttf",
+    "bytes": 86636,
+    "sha256": "0d85af813fc3ed87db0c6265515689b2eef5cbaf7aab17922528dfc95a2cd73f"
+  },
+  {
+    "path": "handoff/assets/fonts/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuDyYMZg.ttf",
+    "source": "https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuDyYMZg.ttf",
+    "bytes": 327324,
+    "sha256": "eec66af7f2337bd34fe6e801cf92ededcb57a20c0d7bc40a61d4eefcbe3dd40c"
+  },
+  {
+    "path": "handoff/assets/fonts/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZg.ttf",
+    "source": "https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuFuYMZg.ttf",
+    "bytes": 326468,
+    "sha256": "b37284b5701b6b168dfc770aa1a4ac492106422fd3ba76bc7641e37434e8019c"
+  },
+  {
+    "path": "handoff/assets/fonts/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZg.ttf",
+    "source": "https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuGKYMZg.ttf",
+    "bytes": 326048,
+    "sha256": "e7a1aaf7eda9f2fad4131725fa556265ec75ca7b2d756260173a040363e8d4f7"
+  },
+  {
+    "path": "handoff/assets/fonts/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZg.ttf",
+    "source": "https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuI6fMZg.ttf",
+    "bytes": 325304,
+    "sha256": "8c883f63b2c4157d997319f2c8bc6995ed4357ef371940d31ca159004a4aae63"
+  },
+  {
+    "path": "handoff/assets/fonts/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf",
+    "source": "https://fonts.gstatic.com/s/inter/v21/UcCO3FwrK3iLTeHuS_nVMrMxCp50SjIw2boKoduKmMEVuLyfMZg.ttf",
+    "bytes": 324820,
+    "sha256": "1b08e7fc267a5c7e1d614100f604b83e7e8a0be241f0f288faa2b3ac93a683ba"
+  },
+  {
+    "path": "handoff/assets/fonts/barlowcondensed-OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/barlowcondensed/OFL.txt",
+    "bytes": 4377,
+    "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f"
+  },
+  {
+    "path": "handoff/assets/fonts/inter-OFL.txt",
+    "source": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt",
+    "bytes": 4377,
+    "sha256": "5b9321a4298cfeb6b34354164a1c3afc3db114569984c502b9b35d988fd58c57"
+  },
+  {
+    "path": "handoff/assets/legacy/shadcn.png",
+    "source": "https://github.com/shadcn.png",
+    "bytes": 31007,
+    "sha256": "513d06f542692036ff0bb17938f04b3efd60567ba2cae08049469d21f18e0524"
+  },
+  {
+    "path": "handoff/assets/originals/GrandCanyonStatePaving.png",
+    "source": "User-supplied original: GrandCanyonStatePaving.png",
+    "bytes": 1135690,
+    "sha256": "049ed002913682ee390ecca074c610de58df6660fccdce672683e41a1a1db5b7"
+  },
+  {
+    "path": "handoff/assets/originals/a.png",
+    "source": "User-supplied original: a.png",
+    "bytes": 3851445,
+    "sha256": "9ce3af22d92bbd3b30753281441014bf1a1a4739db0ba28da023b19cdedd69c7"
+  },
+  {
+    "path": "handoff/assets/originals/b.png",
+    "source": "User-supplied original: b.png",
+    "bytes": 3744984,
+    "sha256": "ad375979f5aef6ca30bfa794fdfe2c2375c40415a2c70941962e27f4427f57ed"
+  },
+  {
+    "path": "handoff/assets/originals/c.png",
+    "source": "User-supplied original: c.png",
+    "bytes": 3860977,
+    "sha256": "8f191f1c0f7ed44713f6bccd00838b0e000b57ebde4aa184c61b84cb661a7217"
+  },
+  {
+    "path": "handoff/assets/originals/vist.png",
+    "source": "User-supplied original: vist.png",
+    "bytes": 2978230,
+    "sha256": "0c8f3a0f5870b847916a822556397a9bbf2d140625421d55d28e1b9845c25dd9"
+  },
+  {
+    "path": "handoff/assets/originals/heat.png",
+    "source": "User-supplied original: heat.png",
+    "bytes": 3036200,
+    "sha256": "b2cc2dd857014bce79117a0966d9fb6a4517bb3570ba8f4ecdbaa6680136f259"
+  },
+  {
+    "path": "handoff/assets/originals/ChipSealExplainer.mp4",
+    "source": "User-supplied original: ChipSealExplainer.mp4",
+    "bytes": 11510633,
+    "sha256": "5b859d907e93883d91d6ca5d641a407f666121c89e429f3868a7d96c030ed210"
+  }
+]

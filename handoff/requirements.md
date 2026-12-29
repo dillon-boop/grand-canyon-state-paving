@@ -1,0 +1,9 @@
+# Grand Canyon State Paving export requirements
+
+Export this existing website only into a downloadable GitHub-ready repository. Include every active website image, responsive variant, logo, video, poster, fonts, and available user-supplied originals as real local files. Keep the original React/Express source, migrations, dependency lockfile, and Git history intact. Do not export credentials, runtime lead data, environment files, logs, or database dumps.
+
+Preserve Grand Canyon State Paving branding, statewide Arizona service, phone (928) 660-0330, the supplied homepage imagery, video-first /chipseal page, no illustrative-image subtitles, and mobile quote alignment. Keep the public name, phone, and project-type fields.
+
+Include a separate compiled static public-page export suitable for adaptation to HighLevel WordPress Custom HTML Pages. Do not pretend HighLevel imports GitHub repositories or runs the Express backend. Generate individual HTML pages below 5 MB with CSS, JavaScript, and fonts inline. Media must use durable absolute HTTPS URLs for actual HighLevel upload. Provide the complete local media collection and a generator supporting an asset base URL or explicit per-file URL map.
+
+Do not publish or migrate this site, change domains, modify CRM accounts, submit test leads, access existing customers, or use unrelated GHL credentials. The original server-side storage, email, Sheets, and admin implementation stays in the source export; the static export cannot run it. Its quote form must fail closed and visibly remain unavailable until a verified public HTTPS durable-storage endpoint is configured, or the owner replaces it with the exact sub-account's GHL form and workflow. No success response without explicit stored confirmation. Preserve UUID retry deduplication. Credential setup and notification activation remain separate from this download request.
